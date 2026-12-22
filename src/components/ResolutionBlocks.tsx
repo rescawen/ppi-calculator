@@ -10,11 +10,11 @@ import {
 } from "../components/DevicesList"
 
 import { brandGroups } from "../data/brandGroups"
-import sixteenByNineDevices from "../data/devices/16-by-9.json"
-import threeByTwoDevices from "../data/devices/3-by-2.json"
-import fourByThreeDevices from "../data/devices/4-by-3.json"
-import sixteenByTenDevices from "../data/devices/16-by-10.json"
-import ultraWideDevices from "../data/devices/ultrawide.json"
+import sixteenByNineDevices from "../data/devices/16-by-9.json" with { type: "json" }
+import threeByTwoDevices from "../data/devices/3-by-2.json" with { type: "json" }
+import fourByThreeDevices from "../data/devices/4-by-3.json" with { type: "json" }
+import sixteenByTenDevices from "../data/devices/16-by-10.json" with { type: "json" }
+import ultraWideDevices from "../data/devices/ultrawide.json" with { type: "json" }
 
 type AnimatingItems = { [key: string]: boolean }
 
@@ -94,6 +94,34 @@ const overviewResolutions = Array.from(
   )
 })
 
+const allGroups = [...brandGroups, ...aspectRatioGroups]
+
+/** Every whitespace-separated term must match the group name, label, resolution or diagonal. */
+const searchGroups = (query: string): CatalogGroup[] => {
+  const terms = query
+    .toLowerCase()
+    .replaceAll(/(\d)\s*[x×]\s*(?=\d)/g, "$1x")
+    .split(/\s+/)
+    .filter(Boolean)
+
+  return allGroups
+    .map(({ brand, devices }) => ({
+      brand,
+      devices: devices.filter(({ resolution, diagonal, label }) => {
+        const name = `${brand} ${label}`.toLowerCase()
+        const resolutionKey = getResolutionKey(resolution)
+        return terms.every(
+          (term) =>
+            name.includes(term) ||
+            term.replace(/["″]$/, "") === String(diagonal) ||
+            // Short numbers such as "17" are model names or sizes; matching them inside resolutions is noise
+            (term.length >= 3 && resolutionKey.includes(term)),
+        )
+      }),
+    }))
+    .filter(({ devices }) => devices.length > 0)
+}
+
 const sectionButtonClasses = (isActive: boolean) =>
   `border-x-0 border-t-0 border-b-2 bg-transparent px-1 py-2 text-sm font-medium ${
     isActive
@@ -103,7 +131,7 @@ const sectionButtonClasses = (isActive: boolean) =>
 
 function ResolutionOverview({ resolutions }: { resolutions: CatalogEntry[] }) {
   return (
-    <section aria-labelledby="resolution-overview-heading" className="mt-4">
+    <section aria-labelledby="resolution-overview-heading" className="mx-2 mt-4">
       <h2 id="resolution-overview-heading" className="sr-only">
         Resolutions
       </h2>
@@ -140,34 +168,64 @@ function ResolutionBlocks({
     () => ({ dispatch, animatingItems, setAnimatingItems, onCompareSelection }),
     [dispatch, animatingItems, setAnimatingItems, onCompareSelection],
   )
-  const showResolutions = !showBrands && !showAspectRatios
-  const visibleGroups = [...(showBrands ? brandGroups : []), ...(showAspectRatios ? aspectRatioGroups : [])]
+  const [query, setQuery] = useState("")
+  const isSearching = query.trim() !== ""
+  const showResolutions = !isSearching && !showBrands && !showAspectRatios
+  const visibleGroups = isSearching
+    ? searchGroups(query)
+    : [...(showBrands ? brandGroups : []), ...(showAspectRatios ? aspectRatioGroups : [])]
   const groupColumnClasses =
-    showBrands && showAspectRatios
+    !isSearching && showBrands && showAspectRatios
       ? "columns-1 gap-x-0 sm:columns-2 lg:columns-4 2xl:columns-7"
       : "columns-1 gap-x-0 sm:columns-2 lg:columns-3 2xl:columns-5"
 
   return (
     <DevicesListContext.Provider value={contextValue}>
-      <nav aria-label="Display catalog sections" className="mt-6 flex items-center gap-5 border-y border-gray-300">
+      <nav
+        aria-label="Display catalog sections"
+        className="mt-6 flex flex-wrap items-center gap-x-5 border-y border-gray-300 px-2"
+      >
         <SectionButton
           isActive={showResolutions}
           onClick={() => {
+            setQuery("")
             setShowBrands(false)
             setShowAspectRatios(false)
           }}
         >
           Resolutions
         </SectionButton>
-        <SectionButton isActive={showBrands} onClick={() => setShowBrands((isVisible) => !isVisible)}>
+        <SectionButton
+          isActive={!isSearching && showBrands}
+          onClick={() => {
+            setQuery("")
+            setShowBrands((isVisible) => isSearching || !isVisible)
+          }}
+        >
           Brands
         </SectionButton>
-        <SectionButton isActive={showAspectRatios} onClick={() => setShowAspectRatios((isVisible) => !isVisible)}>
+        <SectionButton
+          isActive={!isSearching && showAspectRatios}
+          onClick={() => {
+            setQuery("")
+            setShowAspectRatios((isVisible) => isSearching || !isVisible)
+          }}
+        >
           Aspect Ratios
         </SectionButton>
+        <input
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Search devices, e.g. iphone or 2560x1440"
+          aria-label="Search devices and resolutions"
+          className="my-1 w-full rounded-md border-2 border-gray-300 px-2 py-0.5 text-sm sm:ml-auto sm:w-80"
+        />
       </nav>
 
-      {showResolutions ? (
+      {isSearching && visibleGroups.length === 0 ? (
+        <output className="mx-2 mt-4 block">No devices or resolutions match “{query.trim()}”.</output>
+      ) : showResolutions ? (
         <ResolutionOverview resolutions={overviewResolutions} />
       ) : (
         <section aria-label="Display groups" className={`mt-1 ${groupColumnClasses}`}>

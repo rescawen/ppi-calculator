@@ -27,3 +27,7 @@ _Avoid_: Brand filter, device type
 **Resolution Overview**:
 The default catalog section: a curated subset of Resolution Presets drawn from the same catalog as the Aspect-Ratio Groups. Presets are ordered by total pixel count, with horizontal and then vertical pixels breaking ties.
 _Avoid_: All resolutions, device list
+
+**Catalog Search**:
+A free-text filter across every Brand Group and Aspect-Ratio Group. While active it replaces the selected Catalog Section.
+_Avoid_: Brand filter

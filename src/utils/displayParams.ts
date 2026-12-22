@@ -7,7 +7,13 @@ export type DisplayParams = {
 const displayParamsPattern = /horizontal=(\d+)\/vertical=(\d+)\/diagonal=([0-9.]+)/
 
 export const parseDisplayParams = (search: string): DisplayParams | null => {
-  const match = decodeURIComponent(search).match(displayParamsPattern)
+  let decodedSearch: string
+  try {
+    decodedSearch = decodeURIComponent(search)
+  } catch {
+    return null // Malformed percent-encoding, e.g. "?%"
+  }
+  const match = decodedSearch.match(displayParamsPattern)
 
   if (!match) {
     return null

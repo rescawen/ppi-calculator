@@ -1,0 +1,4 @@
+{
+  "version": "0.0.1",
+  "configurations": [{ "name": "ppi-calculator", "runtimeExecutable": "pnpm", "runtimeArgs": ["dev"], "port": 5173 }]
+}

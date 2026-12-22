@@ -38,7 +38,9 @@
     "devices": [
       { "resolution": { "horizontal": 1200, "vertical": 1920 }, "diagonal": 7.02, "label": "Nexus 7" },
       { "resolution": { "horizontal": 1080, "vertical": 2280 }, "diagonal": 5.7, "label": "Pixel 4" },
-      { "resolution": { "horizontal": 1440, "vertical": 3040 }, "diagonal": 6.3, "label": "Pixel 4 XL" }
+      { "resolution": { "horizontal": 1440, "vertical": 3040 }, "diagonal": 6.3, "label": "Pixel 4 XL" },
+      { "resolution": { "horizontal": 1280, "vertical": 2856 }, "diagonal": 6.3, "label": "Pixel 10 Pro" },
+      { "resolution": { "horizontal": 1344, "vertical": 2992 }, "diagonal": 6.8, "label": "Pixel 10 Pro XL" }
     ]
   },
   {

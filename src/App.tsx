@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "r
 import Inputs from "./components/Inputs"
 import ResolutionBlocks from "./components/ResolutionBlocks"
 import Header from "./components/Header"
-import CompareBox, { type CompareHistoryItem } from "./components/CompareBox"
+import CompareBox, { getCompareKey, type CompareHistoryItem } from "./components/CompareBox"
 import {
   displayDataReducer,
   DisplayDataState,
@@ -24,11 +24,7 @@ function Calculator({ initialDisplayData }: { initialDisplayData: DisplayDataSta
   const [defaultDisplayData, setDefaultDisplayData] = useState<DisplayDataState>(initialDisplayData)
   const [compareHistory, setCompareHistory] = useState<CompareHistoryItem[]>([])
   const estimatedScreenSizes = useMemo(
-    () =>
-      getEstimatedScreenSizes(
-        displayData.resolution.horizontal ?? 0,
-        displayData.resolution.vertical ?? 0,
-      ),
+    () => getEstimatedScreenSizes(displayData.resolution.horizontal ?? 0, displayData.resolution.vertical ?? 0),
     [displayData.resolution.horizontal, displayData.resolution.vertical],
   )
 
@@ -46,9 +42,7 @@ function Calculator({ initialDisplayData }: { initialDisplayData: DisplayDataSta
             type: "SET_ALL",
             payload: newDisplayState,
           })
-          setDefaultDisplayData(
-            displayDataReducer(initialDisplayData, { type: "SET_ALL", payload: newDisplayState }),
-          )
+          setDefaultDisplayData(displayDataReducer(initialDisplayData, { type: "SET_ALL", payload: newDisplayState }))
         }
       })
     }
@@ -56,15 +50,17 @@ function Calculator({ initialDisplayData }: { initialDisplayData: DisplayDataSta
 
   const handleCompareSelection = useCallback((item: CompareHistoryItem) => {
     setCompareHistory((previousHistory) => {
-      const itemKey = `${item.resolution.horizontal}x${item.resolution.vertical}-${item.diagonal}-${item.label}`
-      const dedupedHistory = previousHistory.filter(
-        (historyItem) =>
-          `${historyItem.resolution.horizontal}x${historyItem.resolution.vertical}-${historyItem.diagonal}-${historyItem.label}` !==
-          itemKey,
-      )
+      const itemKey = getCompareKey(item)
+      const dedupedHistory = previousHistory.filter((historyItem) => getCompareKey(historyItem) !== itemKey)
 
       return [item, ...dedupedHistory].slice(0, 4)
     })
+  }, [])
+
+  const handleCompareRemoval = useCallback((item: CompareHistoryItem) => {
+    setCompareHistory((previousHistory) =>
+      previousHistory.filter((historyItem) => getCompareKey(historyItem) !== getCompareKey(item)),
+    )
   }, [])
 
   const isMountedRef = useRef(false)
@@ -82,14 +78,18 @@ function Calculator({ initialDisplayData }: { initialDisplayData: DisplayDataSta
     <>
       <div className="flex flex-wrap items-start justify-between gap-6 xl:flex-nowrap">
         <div>
-          <Header dispatch={dispatch} defaultDisplayData={defaultDisplayData} />
-          <Inputs
-            displayData={displayData}
+          <Header
             dispatch={dispatch}
-            estimatedScreenSizes={estimatedScreenSizes}
+            defaultDisplayData={defaultDisplayData}
+            onAddToCompare={
+              displayData.pixelPerInch > 0
+                ? () => handleCompareSelection({ ...displayData, label: "Custom" })
+                : undefined
+            }
           />
+          <Inputs displayData={displayData} dispatch={dispatch} estimatedScreenSizes={estimatedScreenSizes} />
         </div>
-        <CompareBox compareHistory={compareHistory} />
+        <CompareBox compareHistory={compareHistory} onRemove={handleCompareRemoval} />
       </div>
       <ResolutionBlocks dispatch={dispatch} onCompareSelection={handleCompareSelection} />
     </>

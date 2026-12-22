@@ -19,8 +19,8 @@ const calculatePixelDensity = (horizontal: number | null, vertical: number | nul
   const verticalValue = vertical ?? 0
   const diagonalValue = diagonal ?? 0
 
-  // Check if either resolution is 0
-  if (horizontalValue === 0 || verticalValue === 0) {
+  // Without every dimension there is no meaningful density (dividing by a zero diagonal gives Infinity)
+  if (horizontalValue === 0 || verticalValue === 0 || diagonalValue === 0) {
     return 0
   }
   // Calculate the diagonal resolution using the Pythagorean theorem
@@ -69,7 +69,7 @@ const findCommonRatio = (horizontal: number, vertical: number): string | null =>
   return null
 }
 
-// Format a ratio as string when no common ratio is found, TODO: investigate if both values 0.
+// Format a ratio as string when no common ratio is found
 const formatRatio = (horizontal: number, vertical: number): string => {
   const aspectRatio = horizontal / vertical
   const isLandscape: boolean = horizontal > vertical
@@ -81,8 +81,9 @@ const formatRatio = (horizontal: number, vertical: number): string => {
   }
 }
 
-// TODO: investigate if both values 0.
 const calculateAspectRatio = (horizontal: number, vertical: number): { main: string; portrait?: string } => {
+  if (horizontal === 0 || vertical === 0) return { main: "–" }
+
   // console.log(`screen ${screen.orientation.type}`) TODO: use this api instead of manually checking for pixels?
   // Check if we're in portrait mode
   const isPortrait: boolean = vertical > horizontal
@@ -109,7 +110,7 @@ const calculateAspectRatio = (horizontal: number, vertical: number): { main: str
   return { main: formatRatio(horizontal, vertical) }
 }
 
-// Calculate width and height based on diagonal and resolution, TODO: investigate if both values 0.
+// Calculate width and height based on diagonal and resolution
 const calculateDimensions = (
   horizontal: number | null,
   vertical: number | null,
@@ -119,6 +120,8 @@ const calculateDimensions = (
   const horizontalValue = horizontal ?? 0
   const verticalValue = vertical ?? 0
   const diagonalValue = diagonal ?? 0
+
+  if (horizontalValue === 0 || verticalValue === 0) return { width: 0, height: 0 }
 
   // Using Pythagorean theorem: width² + height² = diagonal²
   const aspectRatio = horizontalValue / verticalValue
@@ -163,43 +166,25 @@ export type Action =
   | { type: "SET_DIAGONAL"; payload: DisplayDataState["diagonal"] }
   | { type: "SET_ALL"; payload: { resolution: DisplayDataState["resolution"]; diagonal: DisplayDataState["diagonal"] } }
 
+const deriveDisplayData = (
+  resolution: DisplayDataState["resolution"],
+  diagonal: DisplayDataState["diagonal"],
+): DisplayDataState => ({
+  resolution,
+  diagonal,
+  pixelPerInch: calculatePixelDensity(resolution.horizontal, resolution.vertical, diagonal),
+  aspectRatio: calculateAspectRatio(resolution.horizontal ?? 0, resolution.vertical ?? 0),
+  dimensions: calculateDimensions(resolution.horizontal, resolution.vertical, diagonal),
+})
+
 export const displayDataReducer = (state: DisplayDataState, action: Action): DisplayDataState => {
   switch (action.type) {
     case "SET_RESOLUTION":
-      return {
-        ...state,
-        resolution: action.payload,
-        pixelPerInch: calculatePixelDensity(action.payload.horizontal, action.payload.vertical, state.diagonal),
-        aspectRatio: calculateAspectRatio(action.payload.horizontal ?? 0, action.payload.vertical ?? 0),
-        dimensions: calculateDimensions(action.payload.horizontal, action.payload.vertical, state.diagonal),
-      }
+      return deriveDisplayData(action.payload, state.diagonal)
     case "SET_DIAGONAL":
-      return {
-        ...state,
-        diagonal: action.payload,
-        pixelPerInch: calculatePixelDensity(state.resolution.horizontal, state.resolution.vertical, action.payload),
-        dimensions: calculateDimensions(state.resolution.horizontal, state.resolution.vertical, action.payload),
-      }
+      return deriveDisplayData(state.resolution, action.payload)
     case "SET_ALL":
-      return {
-        ...state,
-        resolution: action.payload.resolution,
-        diagonal: action.payload.diagonal,
-        pixelPerInch: calculatePixelDensity(
-          action.payload.resolution.horizontal,
-          action.payload.resolution.vertical,
-          action.payload.diagonal,
-        ),
-        aspectRatio: calculateAspectRatio(
-          action.payload.resolution.horizontal ?? 0,
-          action.payload.resolution.vertical ?? 0,
-        ),
-        dimensions: calculateDimensions(
-          action.payload.resolution.horizontal,
-          action.payload.resolution.vertical,
-          action.payload.diagonal,
-        ),
-      }
+      return deriveDisplayData(action.payload.resolution, action.payload.diagonal)
     default:
       return state
   }

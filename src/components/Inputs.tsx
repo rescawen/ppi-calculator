@@ -39,31 +39,31 @@ function Inputs({
   return (
     <div className={`${borderClasses} m-2 grid p-2 md:w-3xl md:grid-cols-3`}>
       {/* <div data-testid="inputs" className="col-span-2 grid grid-cols-1 sm:grid-cols-3 w-full sm:max-w-md"> TODO: Check for w-full sm:max-w-md use cases? */}
-      <div data-testid="inputs-container" className="col-span-2 grid grid-cols-1 sm:grid-cols-3">
-        <div className="col-span-1">
+      <div data-testid="inputs-container" className="grid grid-cols-1 gap-y-1 sm:grid-cols-3 md:col-span-2">
+        <div className="sm:col-span-1">
           <label htmlFor="horizontal-resolution-input">Horizontal resolution:</label>
         </div>
-        <div className="col-span-2">
+        <div className="sm:col-span-2">
           <input
             id="horizontal-resolution-input"
             type="number"
             min="0"
-            className="mr-2 rounded-md border-2 border-gray-300 text-right"
+            className="mr-2 w-44 rounded-md border-2 border-gray-300 text-right"
             value={displayData.resolution.horizontal ?? ""}
             onChange={(e) => handleChange(e, "horizontal")}
             data-testid="horizontal-resolution-input"
           />
           <span>pixels</span>
         </div>
-        <div className="col-span-1">
+        <div className="sm:col-span-1">
           <label htmlFor="vertical-resolution-input">Vertical resolution:</label>
         </div>
-        <div className="col-span-2">
+        <div className="sm:col-span-2">
           <input
             id="vertical-resolution-input"
             type="number"
             min="0"
-            className="mr-2 rounded-md border-2 border-gray-300 text-right"
+            className="mr-2 w-44 rounded-md border-2 border-gray-300 text-right"
             value={displayData.resolution.vertical ?? ""}
             onChange={(e) => handleChange(e, "vertical")}
             data-testid="vertical-resolution-input"
@@ -71,16 +71,16 @@ function Inputs({
           <span>pixels</span>
         </div>
 
-        <div className="col-span-1">
+        <div className="sm:col-span-1">
           <label htmlFor="diagonal-input">Diagonal:</label>
         </div>
-        <div className="col-span-2">
+        <div className="sm:col-span-2">
           <input
             id="diagonal-input"
             type="number"
             min="0"
             step="0.1"
-            className="mr-2 rounded-md border-2 border-gray-300 text-right"
+            className="mr-2 w-44 rounded-md border-2 border-gray-300 text-right"
             value={displayData.diagonal ?? ""}
             onChange={(e) => handleChange(e, "diagonal")}
             data-testid="diagonal-input"
@@ -89,8 +89,8 @@ function Inputs({
         </div>
       </div>
 
-      <div className="col-span-1 mt-7 grid sm:mt-0" data-testid="calculation-info">
-        <div className="text-center sm:text-left" data-testid="megapixels">
+      <div className="mt-3 grid md:col-span-1 md:mt-0" data-testid="calculation-info">
+        <div data-testid="megapixels">
           Megapixels:
           <Tooltip
             content={`${formatNumberWithThousandsSeparator((displayData.resolution.horizontal ?? 0) * (displayData.resolution.vertical ?? 0))} pixels`}
@@ -103,7 +103,7 @@ function Inputs({
             </span>
           </Tooltip>
         </div>
-        <div className="text-center sm:text-left" data-testid="aspect-ratio">
+        <div data-testid="aspect-ratio">
           Aspect ratio:
           {displayData.aspectRatio.portrait ? (
             <Tooltip content={`${displayData.aspectRatio.portrait} in portrait`}>
@@ -113,7 +113,7 @@ function Inputs({
             <span className="font-semibold"> {displayData.aspectRatio.main}</span>
           )}
         </div>
-        <div className="min-h-6 text-center sm:text-left" data-testid="screen-size-suggestion">
+        <div className="min-h-6" data-testid="screen-size-suggestion">
           {estimatedScreenSizes.filter((size) => size !== displayData.diagonal).length > 0 ? (
             <>
               Is your screen size{" "}
@@ -140,7 +140,7 @@ function Inputs({
           )}
         </div>
       </div>
-      <div className="col-span-3 mt-1.5 font-semibold" data-testid="calculation-results">
+      <div className="mt-1.5 font-semibold md:col-span-3" data-testid="calculation-results">
         <span className="block font-normal sm:inline">Display size: </span>
         <Tooltip
           content={`${roundToTwoDecimals(displayData.dimensions.width)}" x ${roundToTwoDecimals(displayData.dimensions.height)}" = ${roundToTwoDecimals(displayData.dimensions.width * displayData.dimensions.height)}in²`}

@@ -1,8 +1,9 @@
 import { test, expect } from "@playwright/test"
+import { openCalculator } from "./openCalculator"
 
 test.describe("Empty or zero value calculates correctly", () => {
   test.beforeEach("Placeholder", async ({ page }) => {
-    await page.goto("http://localhost:5173/")
+    await openCalculator(page)
   })
 
   test("Calculate manually filling horizontal in", async ({ page }) => {
@@ -24,7 +25,8 @@ test.describe("Empty or zero value calculates correctly", () => {
     const horizontalResolutionInputValue = await horizontalResolutionInput.inputValue()
 
     for (let toBeDeletedChars = horizontalResolutionInputValue.length; toBeDeletedChars > 0; toBeDeletedChars--) {
-      horizontalResolutionInput.press("Backspace")
+      // oxlint-disable-next-line no-await-in-loop -- key presses must be sequential
+      await horizontalResolutionInput.press("Backspace")
     }
   })
 
@@ -41,4 +43,19 @@ test.describe("Empty or zero value calculates correctly", () => {
     const ppiResult = calculationResults.getByTestId("ppi-result")
     await expect(ppiResult).toContainText("0 PPI")
   })
+})
+
+test("Clearing every input never shows NaN or Infinity", async ({ page }) => {
+  await openCalculator(page, "/?horizontal=1920/vertical=1080/diagonal=24")
+  await page.getByTestId("diagonal-input").fill("")
+  await expect(page.getByTestId("ppi-result")).toHaveText("0 PPI")
+  await page.getByTestId("horizontal-resolution-input").fill("")
+  await page.getByTestId("vertical-resolution-input").fill("")
+  await expect(page.locator("body")).not.toContainText(/NaN|Infinity/)
+})
+
+test("Malformed URL parameters fall back to defaults", async ({ page }) => {
+  const response = await openCalculator(page, "/?%")
+  expect(response?.status()).toBe(200)
+  await expect(page.getByTestId("horizontal-resolution-input")).toBeVisible()
 })

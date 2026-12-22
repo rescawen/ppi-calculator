@@ -11,10 +11,7 @@ export interface DetectedDisplay {
 }
 
 // Known globally unique native resolutions (e.g. Apple Silicon Liquid Retina)
-const UNIQUE_HARDWARE_SIGNATURES: Record<
-  string,
-  { diagonal: number; label: string; platform?: "macos" | "any" }
-> = {
+const UNIQUE_HARDWARE_SIGNATURES: Record<string, { diagonal: number; label: string; platform?: "macos" | "any" }> = {
   "3024x1964": { diagonal: 14.2, label: "MacBook Pro 14″", platform: "macos" },
   "3456x2234": { diagonal: 16.2, label: "MacBook Pro 16″", platform: "macos" },
   "2560x1664": { diagonal: 13.6, label: "MacBook Air 13.6″", platform: "macos" },
@@ -165,9 +162,7 @@ export async function subscribeToPermissionChange(
 /**
  * Detects the user's current display configuration.
  */
-export async function detectCurrentDisplay(options?: {
-  requestPermission?: boolean
-}): Promise<DetectedDisplay | null> {
+export async function detectCurrentDisplay(options?: { requestPermission?: boolean }): Promise<DetectedDisplay | null> {
   if (typeof window === "undefined" || typeof window.screen === "undefined") {
     return null
   }

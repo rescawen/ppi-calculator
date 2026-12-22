@@ -21,6 +21,7 @@ pnpm lint:fix
 pnpm format:check
 pnpm format
 pnpm check
+pnpm test # needs browsers: pnpm exec playwright install
 ```
 
 ## Deployment

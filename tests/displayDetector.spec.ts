@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test"
+import { openCalculator } from "./openCalculator"
 import { getEstimatedScreenSizes } from "../src/utils/catalog"
 
 test.describe("Catalog & Display Estimation Logic", () => {
@@ -28,7 +29,7 @@ test.describe("Catalog & Display Estimation Logic", () => {
 
 test.describe("UI Header & Detection Modals", () => {
   test("Detect Screen button exists and is clickable", async ({ page }) => {
-    await page.goto("http://localhost:5173/")
+    await openCalculator(page)
     const detectButton = page.getByRole("button", { name: "Detect Screen" })
     await expect(detectButton).toBeVisible()
 
@@ -38,7 +39,7 @@ test.describe("UI Header & Detection Modals", () => {
   })
 
   test("Info modal opens and explains Window Management permission", async ({ page }) => {
-    await page.goto("http://localhost:5173/")
+    await openCalculator(page)
     const infoButton = page.getByRole("button", { name: "How screen auto-detection works" })
     await expect(infoButton).toBeVisible()
     await infoButton.click()
@@ -55,9 +56,7 @@ test.describe("UI Header & Detection Modals", () => {
     await expect(page.locator("dialog[open]")).toHaveCount(0)
   })
 
-  test("Permission explainer modal appears when window-management is in prompt state", async ({
-    page,
-  }) => {
+  test("Permission explainer modal appears when window-management is in prompt state", async ({ page }) => {
     // Inject mock getScreenDetails and permissions query returning 'prompt'
     await page.addInitScript(() => {
       // @ts-expect-error Mocking for test
@@ -71,7 +70,7 @@ test.describe("UI Header & Detection Modals", () => {
       }
     })
 
-    await page.goto("http://localhost:5173/")
+    await openCalculator(page)
     const detectBtn = page.getByRole("button", { name: "Detect Screen" })
     await detectBtn.click()
 
@@ -89,9 +88,7 @@ test.describe("UI Header & Detection Modals", () => {
     await expect(page.locator("dialog[open]")).toHaveCount(0)
   })
 
-  test("Disable Permission button appears when permission is granted and opens guidance modal", async ({
-    page,
-  }) => {
+  test("Disable Permission button appears when permission is granted and opens guidance modal", async ({ page }) => {
     await page.addInitScript(() => {
       // @ts-expect-error Mocking for test
       window.getScreenDetails = () => new Promise(() => {})
@@ -108,7 +105,7 @@ test.describe("UI Header & Detection Modals", () => {
       }
     })
 
-    await page.goto("http://localhost:5173/")
+    await openCalculator(page)
     const disableBtn = page.getByRole("button", { name: "Disable Permission" })
     await expect(disableBtn).toBeVisible()
     await disableBtn.click()

@@ -17,28 +17,29 @@
     "clean:vite": "rm -rf ./node_modules/.vite",
     "generate": "rw-scripts ensure-env && wrangler types --include-runtime false",
     "check": "pnpm run generate && pnpm run types",
+    "test": "playwright test",
     "types": "tsc"
   },
   "dependencies": {
-    "@radix-ui/react-tooltip": "^1.4.1",
+    "@radix-ui/react-tooltip": "^1.5.1",
     "@tailwindcss/vite": "^4.3.5",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-server-dom-webpack": "19.3.1",
-    "rwsdk": "1.7.5",
+    "rwsdk": "1.7.8",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "1.70.2",
-    "@cloudflare/workers-types": "5.20261129.1",
-    "@playwright/test": "^1.65.1",
-    "@types/node": "~26.6.11",
-    "@types/react": "19.3.3",
+    "@cloudflare/vite-plugin": "1.72.3",
+    "@cloudflare/workers-types": "5.20261217.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "~26.6.12",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "oxfmt": "0.80.0",
-    "oxlint": "1.95.0",
-    "typescript": "7.0.2",
-    "vite": "~8.4.0",
-    "wrangler": "4.169.1"
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "typescript": "7.1.2",
+    "vite": "~8.4.5",
+    "wrangler": "4.176.0"
   }
 }

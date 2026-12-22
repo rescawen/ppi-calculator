@@ -1,5 +1,5 @@
 import { brandGroups } from "../data/brandGroups"
-import curatedResolutions from "../data/resolutionScreenSizeEstimates.json"
+import curatedResolutions from "../data/resolutionScreenSizeEstimates.json" with { type: "json" }
 
 export type ResolutionEstimate = {
   horizontalResolution: number
@@ -32,8 +32,7 @@ for (const group of brandGroups) {
 export const getEstimatedScreenSizes = (horizontal: number, vertical: number): number[] => {
   // 1. Check curated overrides first (preserves explicit priorities like 1920x1080 -> [24.5, 25, 23.7])
   const curatedMatch = (curatedResolutions as ResolutionEstimate[]).find(
-    (item: ResolutionEstimate) =>
-      item.horizontalResolution === horizontal && item.verticalResolution === vertical,
+    (item: ResolutionEstimate) => item.horizontalResolution === horizontal && item.verticalResolution === vertical,
   )
   if (curatedMatch && curatedMatch.screenSizes.length > 0) {
     return curatedMatch.screenSizes
