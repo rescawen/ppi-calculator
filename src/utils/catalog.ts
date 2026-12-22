@@ -7,6 +7,9 @@ export type ResolutionEstimate = {
   screenSizes: number[]
 }
 
+// Popular resolutions exist in many sizes; more suggestions than this stop being helpful
+const MAX_ESTIMATES = 6
+
 // Build a lookup map of all real-world device diagonals grouped by resolution
 const catalogDiagonalsMap = new Map<string, number[]>()
 
@@ -42,7 +45,7 @@ export const getEstimatedScreenSizes = (horizontal: number, vertical: number): n
   const key = `${horizontal}x${vertical}`
   const catalogSizes = catalogDiagonalsMap.get(key)
   if (catalogSizes && catalogSizes.length > 0) {
-    return catalogSizes
+    return catalogSizes.slice(0, MAX_ESTIMATES)
   }
 
   return []

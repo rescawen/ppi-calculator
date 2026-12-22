@@ -15,7 +15,13 @@
       { "resolution": { "horizontal": 3840, "vertical": 2160 }, "diagonal": 32, "label": "Dell U3219Q" },
       { "resolution": { "horizontal": 5120, "vertical": 2160 }, "diagonal": 39.7, "label": "Dell U4025QW" },
       { "resolution": { "horizontal": 6144, "vertical": 3456 }, "diagonal": 31.5, "label": "Dell U3224KB" },
-      { "resolution": { "horizontal": 7680, "vertical": 4320 }, "diagonal": 31.5, "label": "Dell UP3218K" }
+      { "resolution": { "horizontal": 7680, "vertical": 4320 }, "diagonal": 31.5, "label": "Dell UP3218K" },
+      { "resolution": { "horizontal": 3456, "vertical": 2160 }, "diagonal": 13.4, "label": "XPS 13 Plus OLED" },
+      { "resolution": { "horizontal": 3840, "vertical": 2160 }, "diagonal": 31.6, "label": "Alienware AW3225QF" },
+      { "resolution": { "horizontal": 2560, "vertical": 1440 }, "diagonal": 25, "label": "U2520D" },
+      { "resolution": { "horizontal": 3840, "vertical": 2160 }, "diagonal": 42.5, "label": "U4323QE" },
+      { "resolution": { "horizontal": 6144, "vertical": 2560 }, "diagonal": 52, "label": "U5226KW" },
+      { "resolution": { "horizontal": 1600, "vertical": 1200 }, "diagonal": 20.1, "label": "2007FP" }
     ]
   }
 ]

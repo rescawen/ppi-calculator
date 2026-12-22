@@ -21,7 +21,7 @@ A collection of Resolution Presets sharing a display proportion such as 16:9 or 
 _Avoid_: Brand
 
 **Catalog Section**:
-One of the catalog's three top-level families: Resolutions, Brands, or Aspect Ratios.
+One of the catalog's four top-level families: Resolutions, Brands, Foldables, or Aspect Ratios.
 _Avoid_: Brand filter, device type
 
 **Resolution Overview**:
@@ -31,3 +31,11 @@ _Avoid_: All resolutions, device list
 **Catalog Search**:
 A free-text filter across every Brand Group and Aspect-Ratio Group. While active it replaces the selected Catalog Section.
 _Avoid_: Brand filter
+
+**Foldable**:
+A Device whose usable screen changes with its physical state, by folding, rolling or joining two screens. It owns several Panels.
+_Avoid_: Listing each state as a separate Device
+
+**Panel**:
+The screen of a Foldable in one physical state, such as Unfolded or Cover, with its own resolution and diagonal.
+_Avoid_: Mode, view

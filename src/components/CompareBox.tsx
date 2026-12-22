@@ -2,6 +2,8 @@ import { type DisplayDataState, roundToTwoDecimals } from "../reducers/displayDa
 
 export type CompareHistoryItem = DisplayDataState & {
   label: string
+  /** Label of the foldable this panel belongs to */
+  foldable?: string
 }
 
 export const getCompareKey = ({ resolution, diagonal, label }: CompareHistoryItem) =>

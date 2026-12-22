@@ -1,0 +1,650 @@
+[
+  {
+    "brand": "Samsung",
+    "devices": [
+      {
+        "label": "Galaxy Z Fold8 Ultra",
+        "year": 2026,
+        "form": "book",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 2256, "vertical": 2504 },
+            "diagonal": 8.0,
+            "folds": 1,
+            "axis": "vertical"
+          },
+          { "state": "Cover", "resolution": { "horizontal": 1080, "vertical": 2520 }, "diagonal": 6.5 }
+        ]
+      },
+      {
+        "label": "Galaxy Z Fold8",
+        "year": 2026,
+        "form": "book",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 2448, "vertical": 1848 },
+            "diagonal": 7.6,
+            "folds": 1,
+            "axis": "vertical"
+          },
+          { "state": "Cover", "resolution": { "horizontal": 1248, "vertical": 1972 }, "diagonal": 5.5 }
+        ]
+      },
+      {
+        "label": "Galaxy Z Flip8",
+        "year": 2026,
+        "form": "flip",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 1080, "vertical": 2520 },
+            "diagonal": 6.9,
+            "folds": 1,
+            "axis": "horizontal"
+          },
+          { "state": "Cover", "resolution": { "horizontal": 948, "vertical": 1048 }, "diagonal": 4.1 }
+        ]
+      },
+      {
+        "label": "Galaxy Z TriFold",
+        "year": 2025,
+        "form": "trifold",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 2160, "vertical": 1584 },
+            "diagonal": 10.0,
+            "folds": 2,
+            "axis": "vertical"
+          },
+          { "state": "Cover", "resolution": { "horizontal": 1080, "vertical": 2520 }, "diagonal": 6.5 }
+        ]
+      },
+      {
+        "label": "Galaxy Z Fold7",
+        "year": 2025,
+        "form": "book",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 1968, "vertical": 2184 },
+            "diagonal": 8.0,
+            "folds": 1,
+            "axis": "vertical"
+          },
+          { "state": "Cover", "resolution": { "horizontal": 1080, "vertical": 2520 }, "diagonal": 6.5 }
+        ]
+      },
+      {
+        "label": "Galaxy Z Flip7 FE",
+        "year": 2025,
+        "form": "flip",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 1080, "vertical": 2640 },
+            "diagonal": 6.7,
+            "folds": 1,
+            "axis": "horizontal"
+          },
+          { "state": "Cover", "resolution": { "horizontal": 720, "vertical": 748 }, "diagonal": 3.4 }
+        ]
+      },
+      {
+        "label": "Galaxy Z Fold6",
+        "year": 2024,
+        "form": "book",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 1856, "vertical": 2160 },
+            "diagonal": 7.6,
+            "folds": 1,
+            "axis": "vertical"
+          },
+          { "state": "Cover", "resolution": { "horizontal": 968, "vertical": 2376 }, "diagonal": 6.3 }
+        ]
+      }
+    ]
+  },
+  {
+    "brand": "Apple",
+    "devices": [
+      {
+        "label": "iPhone Duo",
+        "year": 2026,
+        "form": "book",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 2670, "vertical": 1878 },
+            "diagonal": 7.6,
+            "folds": 1,
+            "axis": "vertical"
+          },
+          { "state": "Cover", "resolution": { "horizontal": 1398, "vertical": 2034 }, "diagonal": 5.4 }
+        ]
+      }
+    ]
+  },
+  {
+    "brand": "Google",
+    "devices": [
+      {
+        "label": "Pixel 11 Pro Fold",
+        "year": 2026,
+        "form": "book",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 2076, "vertical": 2152 },
+            "diagonal": 8.0,
+            "folds": 1,
+            "axis": "vertical"
+          },
+          { "state": "Cover", "resolution": { "horizontal": 1080, "vertical": 2342 }, "diagonal": 6.5 }
+        ]
+      },
+      {
+        "label": "Pixel 10 Pro Fold",
+        "year": 2025,
+        "form": "book",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 2076, "vertical": 2152 },
+            "diagonal": 8.0,
+            "folds": 1,
+            "axis": "vertical"
+          },
+          { "state": "Cover", "resolution": { "horizontal": 1080, "vertical": 2364 }, "diagonal": 6.4 }
+        ]
+      },
+      {
+        "label": "Pixel 9 Pro Fold",
+        "year": 2024,
+        "form": "book",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 2076, "vertical": 2152 },
+            "diagonal": 8.0,
+            "folds": 1,
+            "axis": "vertical"
+          },
+          { "state": "Cover", "resolution": { "horizontal": 1080, "vertical": 2424 }, "diagonal": 6.3 }
+        ]
+      },
+      {
+        "label": "Pixel Fold",
+        "year": 2023,
+        "form": "book",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 2208, "vertical": 1840 },
+            "diagonal": 7.6,
+            "folds": 1,
+            "axis": "vertical"
+          },
+          { "state": "Cover", "resolution": { "horizontal": 1080, "vertical": 2092 }, "diagonal": 5.8 }
+        ]
+      }
+    ]
+  },
+  {
+    "brand": "Huawei",
+    "devices": [
+      {
+        "label": "Pura X Max",
+        "year": 2026,
+        "form": "book",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 2584, "vertical": 1828 },
+            "diagonal": 7.7,
+            "folds": 1,
+            "axis": "vertical"
+          },
+          { "state": "Cover", "resolution": { "horizontal": 1264, "vertical": 1848 }, "diagonal": 5.4 }
+        ]
+      },
+      {
+        "label": "Pura X",
+        "year": 2025,
+        "form": "flip",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 1320, "vertical": 2120 },
+            "diagonal": 6.3,
+            "folds": 1,
+            "axis": "horizontal"
+          },
+          { "state": "Cover", "resolution": { "horizontal": 980, "vertical": 980 }, "diagonal": 3.5 }
+        ]
+      },
+      {
+        "label": "Mate X7",
+        "year": 2025,
+        "form": "book",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 2210, "vertical": 2416 },
+            "diagonal": 8.0,
+            "folds": 1,
+            "axis": "vertical"
+          },
+          { "state": "Cover", "resolution": { "horizontal": 1080, "vertical": 2444 }, "diagonal": 6.49 }
+        ]
+      },
+      {
+        "label": "MateBook Fold",
+        "year": 2025,
+        "form": "laptop",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 3296, "vertical": 2472 },
+            "diagonal": 18.0,
+            "folds": 1,
+            "axis": "vertical"
+          },
+          { "state": "Folded", "resolution": { "horizontal": 2472, "vertical": 1648 }, "diagonal": 13.0 }
+        ]
+      },
+      {
+        "label": "Mate XT Ultimate",
+        "year": 2024,
+        "form": "trifold",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 3184, "vertical": 2232 },
+            "diagonal": 10.2,
+            "folds": 2,
+            "axis": "vertical"
+          },
+          {
+            "state": "Folded once",
+            "resolution": { "horizontal": 2048, "vertical": 2232 },
+            "diagonal": 7.9,
+            "folds": 1,
+            "axis": "vertical"
+          },
+          { "state": "Single screen", "resolution": { "horizontal": 1008, "vertical": 2232 }, "diagonal": 6.4 }
+        ]
+      },
+      {
+        "label": "Mate X6",
+        "year": 2024,
+        "form": "book",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 2240, "vertical": 2440 },
+            "diagonal": 7.93,
+            "folds": 1,
+            "axis": "vertical"
+          },
+          { "state": "Cover", "resolution": { "horizontal": 1080, "vertical": 2440 }, "diagonal": 6.45 }
+        ]
+      },
+      {
+        "label": "Pocket 2",
+        "year": 2024,
+        "form": "flip",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 1136, "vertical": 2690 },
+            "diagonal": 6.94,
+            "folds": 1,
+            "axis": "horizontal"
+          },
+          { "state": "Cover", "resolution": { "horizontal": 340, "vertical": 340 }, "diagonal": 1.15 }
+        ]
+      }
+    ]
+  },
+  {
+    "brand": "Honor",
+    "devices": [
+      {
+        "label": "Magic V6",
+        "year": 2026,
+        "form": "book",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 2172, "vertical": 2352 },
+            "diagonal": 7.95,
+            "folds": 1,
+            "axis": "vertical"
+          },
+          { "state": "Cover", "resolution": { "horizontal": 1080, "vertical": 2420 }, "diagonal": 6.52 }
+        ]
+      },
+      {
+        "label": "Magic V Flip 2",
+        "year": 2025,
+        "form": "flip",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 1232, "vertical": 2868 },
+            "diagonal": 6.82,
+            "folds": 1,
+            "axis": "horizontal"
+          },
+          { "state": "Cover", "resolution": { "horizontal": 1092, "vertical": 1200 }, "diagonal": 4.0 }
+        ]
+      }
+    ]
+  },
+  {
+    "brand": "Oppo",
+    "devices": [
+      {
+        "label": "Find N6",
+        "year": 2026,
+        "form": "book",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 2248, "vertical": 2480 },
+            "diagonal": 8.12,
+            "folds": 1,
+            "axis": "vertical"
+          },
+          { "state": "Cover", "resolution": { "horizontal": 1140, "vertical": 2616 }, "diagonal": 6.62 }
+        ]
+      },
+      {
+        "label": "Find N2",
+        "year": 2022,
+        "form": "book",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 1792, "vertical": 1920 },
+            "diagonal": 7.1,
+            "folds": 1,
+            "axis": "vertical"
+          },
+          { "state": "Cover", "resolution": { "horizontal": 1080, "vertical": 2120 }, "diagonal": 5.54 }
+        ]
+      }
+    ]
+  },
+  {
+    "brand": "OnePlus",
+    "devices": [
+      {
+        "label": "OnePlus Open",
+        "year": 2023,
+        "form": "book",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 2268, "vertical": 2440 },
+            "diagonal": 7.82,
+            "folds": 1,
+            "axis": "vertical"
+          },
+          { "state": "Cover", "resolution": { "horizontal": 1116, "vertical": 2484 }, "diagonal": 6.31 }
+        ]
+      }
+    ]
+  },
+  {
+    "brand": "Vivo",
+    "devices": [
+      {
+        "label": "X Fold6",
+        "year": 2026,
+        "form": "book",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 2312, "vertical": 2504 },
+            "diagonal": 8.02,
+            "folds": 1,
+            "axis": "vertical"
+          },
+          { "state": "Cover", "resolution": { "horizontal": 1120, "vertical": 2528 }, "diagonal": 6.51 }
+        ]
+      }
+    ]
+  },
+  {
+    "brand": "Xiaomi",
+    "devices": [
+      {
+        "label": "Mix Flip 2",
+        "year": 2025,
+        "form": "flip",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 1224, "vertical": 2912 },
+            "diagonal": 6.86,
+            "folds": 1,
+            "axis": "horizontal"
+          },
+          { "state": "Cover", "resolution": { "horizontal": 1208, "vertical": 1392 }, "diagonal": 4.01 }
+        ]
+      }
+    ]
+  },
+  {
+    "brand": "Motorola",
+    "devices": [
+      {
+        "label": "Razr Fold",
+        "year": 2026,
+        "form": "book",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 2232, "vertical": 2484 },
+            "diagonal": 8.1,
+            "folds": 1,
+            "axis": "vertical"
+          },
+          { "state": "Cover", "resolution": { "horizontal": 1080, "vertical": 2520 }, "diagonal": 6.6 }
+        ]
+      },
+      {
+        "label": "Razr Ultra (2026)",
+        "year": 2026,
+        "form": "flip",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 1224, "vertical": 2992 },
+            "diagonal": 7.0,
+            "folds": 1,
+            "axis": "horizontal"
+          },
+          { "state": "Cover", "resolution": { "horizontal": 1080, "vertical": 1272 }, "diagonal": 4.0 }
+        ]
+      },
+      {
+        "label": "Razr (2025)",
+        "year": 2025,
+        "form": "flip",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 1080, "vertical": 2640 },
+            "diagonal": 6.9,
+            "folds": 1,
+            "axis": "horizontal"
+          },
+          { "state": "Cover", "resolution": { "horizontal": 1056, "vertical": 1066 }, "diagonal": 3.6 }
+        ]
+      }
+    ]
+  },
+  {
+    "brand": "Tecno",
+    "devices": [
+      {
+        "label": "Phantom V Fold2",
+        "year": 2024,
+        "form": "book",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 2000, "vertical": 2296 },
+            "diagonal": 7.85,
+            "folds": 1,
+            "axis": "vertical"
+          },
+          { "state": "Cover", "resolution": { "horizontal": 1080, "vertical": 2550 }, "diagonal": 6.42 }
+        ]
+      }
+    ]
+  },
+  {
+    "brand": "Royole",
+    "devices": [
+      {
+        "label": "FlexPai 2",
+        "year": 2020,
+        "form": "book",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 1920, "vertical": 1440 },
+            "diagonal": 7.8,
+            "folds": 1,
+            "axis": "vertical"
+          },
+          { "state": "Folded", "resolution": { "horizontal": 900, "vertical": 1440 }, "diagonal": 5.5 }
+        ]
+      }
+    ]
+  },
+  {
+    "brand": "Microsoft",
+    "devices": [
+      {
+        "label": "Surface Duo 2",
+        "year": 2021,
+        "form": "dual-screen",
+        "panels": [
+          {
+            "state": "Both screens",
+            "resolution": { "horizontal": 2688, "vertical": 1892 },
+            "diagonal": 8.3,
+            "folds": 1,
+            "axis": "vertical"
+          },
+          { "state": "Single screen", "resolution": { "horizontal": 1344, "vertical": 1892 }, "diagonal": 5.8 }
+        ]
+      },
+      {
+        "label": "Surface Duo",
+        "year": 2020,
+        "form": "dual-screen",
+        "panels": [
+          {
+            "state": "Both screens",
+            "resolution": { "horizontal": 2700, "vertical": 1800 },
+            "diagonal": 8.1,
+            "folds": 1,
+            "axis": "vertical"
+          },
+          { "state": "Single screen", "resolution": { "horizontal": 1350, "vertical": 1800 }, "diagonal": 5.6 }
+        ]
+      }
+    ]
+  },
+  {
+    "brand": "Lenovo",
+    "devices": [
+      {
+        "label": "ThinkBook Plus Gen 6 Rollable",
+        "year": 2025,
+        "form": "rollable",
+        "panels": [
+          { "state": "Rolled out", "resolution": { "horizontal": 2000, "vertical": 2350 }, "diagonal": 16.7 },
+          { "state": "Rolled in", "resolution": { "horizontal": 2000, "vertical": 1600 }, "diagonal": 14.0 }
+        ]
+      },
+      {
+        "label": "ThinkPad X1 Fold 16",
+        "year": 2023,
+        "form": "laptop",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 2560, "vertical": 2024 },
+            "diagonal": 16.3,
+            "folds": 1,
+            "axis": "vertical"
+          }
+        ]
+      },
+      {
+        "label": "ThinkPad X1 Fold 13",
+        "year": 2020,
+        "form": "laptop",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 2048, "vertical": 1536 },
+            "diagonal": 13.3,
+            "folds": 1,
+            "axis": "vertical"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "brand": "ASUS",
+    "devices": [
+      {
+        "label": "Zenbook 17 Fold OLED",
+        "year": 2022,
+        "form": "laptop",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 2560, "vertical": 1920 },
+            "diagonal": 17.3,
+            "folds": 1,
+            "axis": "vertical"
+          },
+          { "state": "Folded", "resolution": { "horizontal": 1920, "vertical": 1280 }, "diagonal": 12.5 }
+        ]
+      }
+    ]
+  },
+  {
+    "brand": "HP",
+    "devices": [
+      {
+        "label": "Spectre Foldable 17",
+        "year": 2023,
+        "form": "laptop",
+        "panels": [
+          {
+            "state": "Unfolded",
+            "resolution": { "horizontal": 2560, "vertical": 1920 },
+            "diagonal": 17.0,
+            "folds": 1,
+            "axis": "vertical"
+          }
+        ]
+      }
+    ]
+  }
+]

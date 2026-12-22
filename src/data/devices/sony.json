@@ -9,7 +9,15 @@
       { "resolution": { "horizontal": 2160, "vertical": 3840 }, "diagonal": 5.8, "label": "Xperia XZ Premium 2" },
       { "resolution": { "horizontal": 1440, "vertical": 2880 }, "diagonal": 6, "label": "Xperia XZ3" },
       { "resolution": { "horizontal": 1080, "vertical": 2520 }, "diagonal": 6, "label": "Xperia 10" },
-      { "resolution": { "horizontal": 1644, "vertical": 3840 }, "diagonal": 6, "label": "Xperia 1" }
+      { "resolution": { "horizontal": 1644, "vertical": 3840 }, "diagonal": 6, "label": "Xperia 1" },
+      { "resolution": { "horizontal": 240, "vertical": 320 }, "diagonal": 2.55, "label": "Xperia X10 mini" },
+      { "resolution": { "horizontal": 720, "vertical": 1280 }, "diagonal": 4.6, "label": "Xperia Z3 Compact" },
+      { "resolution": { "horizontal": 1080, "vertical": 1920 }, "diagonal": 6.4, "label": "Xperia Z Ultra" },
+      { "resolution": { "horizontal": 1080, "vertical": 2520 }, "diagonal": 6.1, "label": "Xperia 5 V" },
+      { "resolution": { "horizontal": 1080, "vertical": 2340 }, "diagonal": 6.5, "label": "Xperia 1 VII" },
+      { "resolution": { "horizontal": 2304, "vertical": 1440 }, "diagonal": 22.5, "label": "GDM-FW900 Trinitron" },
+      { "resolution": { "horizontal": 480, "vertical": 272 }, "diagonal": 3.8, "label": "PSP Go" },
+      { "resolution": { "horizontal": 1920, "vertical": 1080 }, "diagonal": 8, "label": "PlayStation Portal" }
     ]
   }
 ]

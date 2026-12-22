@@ -1,5 +1,5 @@
-import { useContext } from "react"
-import { DevicesListContext } from "../components/ResolutionBlocks"
+import { useContext, type ReactNode } from "react"
+import { DevicesListContext } from "./devicesListContext"
 import { createDisplayDataState } from "../reducers/displayDataReducer"
 import { borderClasses } from "../utils/utils"
 
@@ -7,6 +7,8 @@ export type CatalogEntry = {
   resolution: { horizontal: number; vertical: number }
   diagonal: number
   label: string
+  /** Label of the foldable this panel belongs to */
+  foldable?: string
 }
 export type CatalogGroup = { brand: string; devices: CatalogEntry[] }
 type DevicesListProps = { deviceList: CatalogGroup[] }
@@ -16,7 +18,15 @@ export const getResolutionKey = ({ horizontal, vertical }: CatalogEntry["resolut
 const getItemKey = ({ resolution, diagonal, label }: CatalogEntry) =>
   `${getResolutionKey(resolution)}-${diagonal}-${label}`
 
-export function CatalogEntryLink({ entry, showDiagonal = true }: { entry: CatalogEntry; showDiagonal?: boolean }) {
+export function CatalogEntryLink({
+  entry,
+  showDiagonal = true,
+  displayLabel = entry.label,
+}: {
+  entry: CatalogEntry
+  showDiagonal?: boolean
+  displayLabel?: string
+}) {
   const { dispatch, animatingItems, setAnimatingItems, onCompareSelection } = useContext(DevicesListContext)
   const {
     resolution: { horizontal, vertical },
@@ -34,7 +44,11 @@ export function CatalogEntryLink({ entry, showDiagonal = true }: { entry: Catalo
         }`}
         onClick={() => {
           dispatch({ type: "SET_ALL", payload: { resolution: { horizontal, vertical }, diagonal } })
-          onCompareSelection({ ...createDisplayDataState(horizontal, vertical, diagonal), label })
+          onCompareSelection({
+            ...createDisplayDataState(horizontal, vertical, diagonal),
+            label,
+            foldable: entry.foldable,
+          })
           setAnimatingItems((previousItems) => ({ ...previousItems, [itemKey]: true }))
           setTimeout(() => {
             setAnimatingItems((previousItems) => ({ ...previousItems, [itemKey]: false }))
@@ -43,7 +57,20 @@ export function CatalogEntryLink({ entry, showDiagonal = true }: { entry: Catalo
       >
         {`${horizontal}x${vertical}${showDiagonal ? ` @ ${diagonal}` : ""}`}
       </button>
-      {label ? <>&nbsp;{label}</> : null}
+      {displayLabel ? <>&nbsp;{displayLabel}</> : null}
+    </div>
+  )
+}
+
+export function CatalogGroupBox({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div
+      className={`relative mx-1 mt-3.5 inline-block w-[calc(100%-0.5rem)] break-inside-avoid px-2 pt-3 pb-2 ${borderClasses}`}
+    >
+      <div className="absolute -top-3.5 left-1/4 -translate-x-1/2 transform bg-white px-1 whitespace-nowrap">
+        {title}
+      </div>
+      {children}
     </div>
   )
 }
@@ -52,15 +79,11 @@ export function DevicesList({ deviceList }: DevicesListProps) {
   return (
     <>
       {deviceList.map((devices) => (
-        <div
-          key={devices.brand}
-          className={`relative mx-1 mt-3.5 inline-block w-[calc(100%-0.5rem)] break-inside-avoid px-2 pt-3 pb-2 ${borderClasses}`}
-        >
-          <div className="absolute -top-3.5 left-1/4 -translate-x-1/2 transform bg-white px-1">{devices.brand}</div>
+        <CatalogGroupBox key={devices.brand} title={devices.brand}>
           {devices.devices.map((entry) => (
             <CatalogEntryLink key={getItemKey(entry)} entry={entry} />
           ))}
-        </div>
+        </CatalogGroupBox>
       ))}
     </>
   )

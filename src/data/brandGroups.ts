@@ -12,10 +12,12 @@ import benqDevices from "./devices/benq.json" with { type: "json" }
 import microsoftDevices from "./devices/microsoft.json" with { type: "json" }
 import lenovoDevices from "./devices/lenovo.json" with { type: "json" }
 import huaweiDevices from "./devices/huawei.json" with { type: "json" }
+import portableDevices from "./devices/portables.json" with { type: "json" }
 import miscDevices from "./devices/misc.json" with { type: "json" }
-import type { CatalogGroup } from "../components/DevicesList"
+import { foldableGroups, toPanelEntry } from "./foldables"
+import type { CatalogEntry, CatalogGroup } from "../components/DevicesList"
 
-export const brandGroups: CatalogGroup[] = [
+const sourceGroups: CatalogGroup[] = [
   ...appleDevices,
   ...gameConsoleDevices,
   ...razerDevices,
@@ -30,5 +32,18 @@ export const brandGroups: CatalogGroup[] = [
   ...benqDevices,
   ...lenovoDevices,
   ...huaweiDevices,
+  ...portableDevices,
   ...miscDevices,
+  ...foldableGroups.map(({ brand, devices }) => ({
+    brand,
+    devices: devices.flatMap((device) => device.panels.map((panel) => toPanelEntry(device, panel))),
+  })),
 ]
+
+const devicesByBrand = new Map<string, CatalogEntry[]>()
+for (const { brand, devices } of sourceGroups) {
+  devicesByBrand.set(brand, [...(devicesByBrand.get(brand) ?? []), ...devices])
+}
+
+/** One group per brand, even when its devices are spread over several data files. */
+export const brandGroups: CatalogGroup[] = Array.from(devicesByBrand, ([brand, devices]) => ({ brand, devices }))

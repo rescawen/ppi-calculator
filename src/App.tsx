@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react"
 import Inputs from "./components/Inputs"
 import ResolutionBlocks from "./components/ResolutionBlocks"
+import FoldableView from "./components/FoldableView"
+import { findFoldable } from "./utils/foldables"
 import Header from "./components/Header"
 import CompareBox, { getCompareKey, type CompareHistoryItem } from "./components/CompareBox"
 import {
@@ -48,7 +50,11 @@ function Calculator({ initialDisplayData }: { initialDisplayData: DisplayDataSta
     }
   }, [initialDisplayData])
 
+  const [preferredFoldable, setPreferredFoldable] = useState<string>()
+  const foldable = findFoldable(displayData, preferredFoldable)
+
   const handleCompareSelection = useCallback((item: CompareHistoryItem) => {
+    setPreferredFoldable(item.foldable)
     setCompareHistory((previousHistory) => {
       const itemKey = getCompareKey(item)
       const dedupedHistory = previousHistory.filter((historyItem) => getCompareKey(historyItem) !== itemKey)
@@ -83,11 +89,19 @@ function Calculator({ initialDisplayData }: { initialDisplayData: DisplayDataSta
             defaultDisplayData={defaultDisplayData}
             onAddToCompare={
               displayData.pixelPerInch > 0
-                ? () => handleCompareSelection({ ...displayData, label: "Custom" })
+                ? () => handleCompareSelection({ ...displayData, label: "Custom", foldable: foldable?.label })
                 : undefined
             }
           />
           <Inputs displayData={displayData} dispatch={dispatch} estimatedScreenSizes={estimatedScreenSizes} />
+          {foldable && (
+            <FoldableView
+              foldable={foldable}
+              displayData={displayData}
+              dispatch={dispatch}
+              onCompareSelection={handleCompareSelection}
+            />
+          )}
         </div>
         <CompareBox compareHistory={compareHistory} onRemove={handleCompareRemoval} />
       </div>

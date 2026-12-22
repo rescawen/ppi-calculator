@@ -1,0 +1,88 @@
+[
+  {
+    "brand": "5:4",
+    "devices": [
+      { "resolution": { "horizontal": 1280, "vertical": 1024 }, "diagonal": 19, "label": "SXGA" },
+      { "resolution": { "horizontal": 2560, "vertical": 2048 }, "diagonal": 21.3, "label": "QSXGA" },
+      { "resolution": { "horizontal": 5120, "vertical": 4096 }, "diagonal": 30, "label": "HSXGA" }
+    ]
+  },
+  {
+    "brand": "1:1",
+    "devices": [
+      { "resolution": { "horizontal": 720, "vertical": 720 }, "diagonal": 3.95, "label": "720 square" },
+      { "resolution": { "horizontal": 1920, "vertical": 1920 }, "diagonal": 26.5, "label": "SFHD" },
+      { "resolution": { "horizontal": 2048, "vertical": 2048 }, "diagonal": 28, "label": "2048p" }
+    ]
+  },
+  {
+    "brand": "16:18",
+    "devices": [{ "resolution": { "horizontal": 2560, "vertical": 2880 }, "diagonal": 27.6, "label": "SDQHD (DualUp)" }]
+  },
+  {
+    "brand": "32:9",
+    "devices": [
+      { "resolution": { "horizontal": 3840, "vertical": 1080 }, "diagonal": 49, "label": "DFHD" },
+      { "resolution": { "horizontal": 5120, "vertical": 1440 }, "diagonal": 49, "label": "DQHD" },
+      { "resolution": { "horizontal": 7680, "vertical": 2160 }, "diagonal": 57, "label": "DUHD" }
+    ]
+  },
+  {
+    "brand": "32:10",
+    "devices": [{ "resolution": { "horizontal": 3840, "vertical": 1200 }, "diagonal": 43.4, "label": "Dual WUXGA" }]
+  },
+  {
+    "brand": "17:9",
+    "devices": [
+      { "resolution": { "horizontal": 2048, "vertical": 1080 }, "diagonal": 23.8, "label": "DCI 2K" },
+      { "resolution": { "horizontal": 4096, "vertical": 2160 }, "diagonal": 31.1, "label": "DCI 4K" },
+      { "resolution": { "horizontal": 8192, "vertical": 4320 }, "diagonal": 85, "label": "DCI 8K" }
+    ]
+  },
+  {
+    "brand": "Cinema",
+    "devices": [
+      { "resolution": { "horizontal": 2048, "vertical": 858 }, "diagonal": 100, "label": "2K Scope (2.39:1)" },
+      { "resolution": { "horizontal": 1998, "vertical": 1080 }, "diagonal": 100, "label": "2K Flat (1.85:1)" },
+      { "resolution": { "horizontal": 4096, "vertical": 1716 }, "diagonal": 100, "label": "4K Scope (2.39:1)" },
+      { "resolution": { "horizontal": 3996, "vertical": 2160 }, "diagonal": 100, "label": "4K Flat (1.85:1)" }
+    ]
+  },
+  {
+    "brand": "18:9",
+    "devices": [
+      { "resolution": { "horizontal": 1440, "vertical": 720 }, "diagonal": 5.45, "label": "HD+" },
+      { "resolution": { "horizontal": 2160, "vertical": 1080 }, "diagonal": 6, "label": "FHD+" },
+      { "resolution": { "horizontal": 2880, "vertical": 1440 }, "diagonal": 6, "label": "QHD+" }
+    ]
+  },
+  {
+    "brand": "18.5:9",
+    "devices": [{ "resolution": { "horizontal": 2960, "vertical": 1440 }, "diagonal": 5.8, "label": "QHD+" }]
+  },
+  {
+    "brand": "19.5:9",
+    "devices": [
+      { "resolution": { "horizontal": 1792, "vertical": 828 }, "diagonal": 6.1, "label": "HD+" },
+      { "resolution": { "horizontal": 2340, "vertical": 1080 }, "diagonal": 6.2, "label": "FHD+" },
+      { "resolution": { "horizontal": 2532, "vertical": 1170 }, "diagonal": 6.1, "label": "1.5K" }
+    ]
+  },
+  {
+    "brand": "20:9",
+    "devices": [
+      { "resolution": { "horizontal": 1600, "vertical": 720 }, "diagonal": 6.5, "label": "HD+" },
+      { "resolution": { "horizontal": 2400, "vertical": 1080 }, "diagonal": 6.67, "label": "FHD+" },
+      { "resolution": { "horizontal": 3200, "vertical": 1440 }, "diagonal": 6.7, "label": "QHD+" }
+    ]
+  },
+  {
+    "brand": "5:3",
+    "devices": [
+      { "resolution": { "horizontal": 400, "vertical": 240 }, "diagonal": 2.7, "label": "WQVGA" },
+      { "resolution": { "horizontal": 800, "vertical": 480 }, "diagonal": 7, "label": "WVGA" },
+      { "resolution": { "horizontal": 1280, "vertical": 768 }, "diagonal": 4.5, "label": "WXGA" },
+      { "resolution": { "horizontal": 2560, "vertical": 1536 }, "diagonal": 10.1, "label": "WQXGA" }
+    ]
+  }
+]

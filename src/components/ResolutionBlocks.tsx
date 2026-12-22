@@ -1,4 +1,4 @@
-import { createContext, useMemo, useState, type Dispatch, type SetStateAction } from "react"
+import { useMemo, useState, type Dispatch } from "react"
 import { type Action } from "../reducers/displayDataReducer"
 import { type CompareHistoryItem } from "./CompareBox"
 import {
@@ -9,28 +9,16 @@ import {
   type CatalogGroup,
 } from "../components/DevicesList"
 
+import { DevicesListContext, type AnimatingItems } from "./devicesListContext"
+import FoldablesList from "./FoldablesList"
+import { foldableGroups } from "../data/foldables"
 import { brandGroups } from "../data/brandGroups"
 import sixteenByNineDevices from "../data/devices/16-by-9.json" with { type: "json" }
 import threeByTwoDevices from "../data/devices/3-by-2.json" with { type: "json" }
 import fourByThreeDevices from "../data/devices/4-by-3.json" with { type: "json" }
 import sixteenByTenDevices from "../data/devices/16-by-10.json" with { type: "json" }
+import otherRatioDevices from "../data/devices/otherRatios.json" with { type: "json" }
 import ultraWideDevices from "../data/devices/ultrawide.json" with { type: "json" }
-
-type AnimatingItems = { [key: string]: boolean }
-
-type DevicesListContextType = {
-  dispatch: Dispatch<Action>
-  animatingItems: AnimatingItems
-  setAnimatingItems: Dispatch<SetStateAction<AnimatingItems>>
-  onCompareSelection: (item: CompareHistoryItem) => void
-}
-
-export const DevicesListContext = createContext<DevicesListContextType>({
-  dispatch: () => {}, // Provide a no-op function or a real dispatch function if available, TODO: investigate this
-  animatingItems: {},
-  setAnimatingItems: () => {}, // Provide a no-op function, TODO: investigate this
-  onCompareSelection: () => {},
-})
 
 const aspectRatioGroups: CatalogGroup[] = [
   ...sixteenByNineDevices,
@@ -38,6 +26,7 @@ const aspectRatioGroups: CatalogGroup[] = [
   ...threeByTwoDevices,
   ...fourByThreeDevices,
   ...ultraWideDevices,
+  ...otherRatioDevices,
 ]
 
 // Deliberately small and easy to tune: these presets seed the generic overview
@@ -51,6 +40,7 @@ const overviewResolutionKeys = new Set([
   "1280x720",
   "1280x800",
   "1280x960",
+  "1280x1024",
   "1366x768",
   "1400x1050",
   "1440x900",
@@ -71,8 +61,10 @@ const overviewResolutionKeys = new Set([
   "3840x2160",
   "3840x2400",
   "4096x2304",
+  "5120x1440",
   "5120x2160",
   "5120x2880",
+  "7680x2160",
   "7680x4320",
 ])
 
@@ -107,8 +99,8 @@ const searchGroups = (query: string): CatalogGroup[] => {
   return allGroups
     .map(({ brand, devices }) => ({
       brand,
-      devices: devices.filter(({ resolution, diagonal, label }) => {
-        const name = `${brand} ${label}`.toLowerCase()
+      devices: devices.filter(({ resolution, diagonal, label, foldable }) => {
+        const name = `${brand} ${label}${foldable ? " foldable" : ""}`.toLowerCase()
         const resolutionKey = getResolutionKey(resolution)
         return terms.every(
           (term) =>
@@ -163,6 +155,7 @@ function ResolutionBlocks({
 }) {
   const [animatingItems, setAnimatingItems] = useState<AnimatingItems>({})
   const [showBrands, setShowBrands] = useState(false)
+  const [showFoldables, setShowFoldables] = useState(false)
   const [showAspectRatios, setShowAspectRatios] = useState(false)
   const contextValue = useMemo(
     () => ({ dispatch, animatingItems, setAnimatingItems, onCompareSelection }),
@@ -170,7 +163,7 @@ function ResolutionBlocks({
   )
   const [query, setQuery] = useState("")
   const isSearching = query.trim() !== ""
-  const showResolutions = !isSearching && !showBrands && !showAspectRatios
+  const showResolutions = !isSearching && !showBrands && !showFoldables && !showAspectRatios
   const visibleGroups = isSearching
     ? searchGroups(query)
     : [...(showBrands ? brandGroups : []), ...(showAspectRatios ? aspectRatioGroups : [])]
@@ -190,6 +183,7 @@ function ResolutionBlocks({
           onClick={() => {
             setQuery("")
             setShowBrands(false)
+            setShowFoldables(false)
             setShowAspectRatios(false)
           }}
         >
@@ -203,6 +197,15 @@ function ResolutionBlocks({
           }}
         >
           Brands
+        </SectionButton>
+        <SectionButton
+          isActive={!isSearching && showFoldables}
+          onClick={() => {
+            setQuery("")
+            setShowFoldables((isVisible) => isSearching || !isVisible)
+          }}
+        >
+          Foldables
         </SectionButton>
         <SectionButton
           isActive={!isSearching && showAspectRatios}
@@ -229,6 +232,7 @@ function ResolutionBlocks({
         <ResolutionOverview resolutions={overviewResolutions} />
       ) : (
         <section aria-label="Display groups" className={`mt-1 ${groupColumnClasses}`}>
+          {!isSearching && showFoldables && <FoldablesList groups={foldableGroups} />}
           <DevicesList deviceList={visibleGroups} />
         </section>
       )}

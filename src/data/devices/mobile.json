@@ -8,30 +8,43 @@
       { "resolution": { "horizontal": 640, "vertical": 360 }, "diagonal": 4, "label": "Nokia E7" },
       { "resolution": { "horizontal": 800, "vertical": 480 }, "diagonal": 3.5, "label": "Nokia N900" },
       { "resolution": { "horizontal": 480, "vertical": 854 }, "diagonal": 3.9, "label": "Nokia N9" },
-      { "resolution": { "horizontal": 768, "vertical": 1280 }, "diagonal": 4.5, "label": "Lumia 920" }
+      { "resolution": { "horizontal": 768, "vertical": 1280 }, "diagonal": 4.5, "label": "Lumia 920" },
+      { "resolution": { "horizontal": 480, "vertical": 800 }, "diagonal": 4.0, "label": "Lumia 520" },
+      { "resolution": { "horizontal": 1080, "vertical": 1920 }, "diagonal": 6.0, "label": "Lumia 1520" },
+      { "resolution": { "horizontal": 1440, "vertical": 2880 }, "diagonal": 5.99, "label": "Nokia 9 PureView" }
     ]
   },
   {
-    "brand": "Oneplus",
+    "brand": "OnePlus",
     "devices": [
-      { "resolution": { "horizontal": 1080, "vertical": 2280 }, "diagonal": 6.28, "label": "Oneplus 6" },
-      { "resolution": { "horizontal": 1440, "vertical": 3120 }, "diagonal": 6.67, "label": "Oneplus 7 Pro" }
+      { "resolution": { "horizontal": 1080, "vertical": 2280 }, "diagonal": 6.28, "label": "OnePlus 6" },
+      { "resolution": { "horizontal": 1440, "vertical": 3120 }, "diagonal": 6.67, "label": "OnePlus 7 Pro" },
+      { "resolution": { "horizontal": 1216, "vertical": 2640 }, "diagonal": 6.32, "label": "OnePlus 15T" },
+      { "resolution": { "horizontal": 1272, "vertical": 2772 }, "diagonal": 6.78, "label": "OnePlus 15" },
+      { "resolution": { "horizontal": 3392, "vertical": 2400 }, "diagonal": 13.2, "label": "OnePlus Pad 3" },
+      { "resolution": { "horizontal": 3000, "vertical": 2120 }, "diagonal": 12.1, "label": "OnePlus Pad 2" },
+      { "resolution": { "horizontal": 2800, "vertical": 1980 }, "diagonal": 12.1, "label": "OnePlus Pad Go 2" }
     ]
   },
   {
     "brand": "Oppo",
-    "devices": [{ "resolution": { "horizontal": 1080, "vertical": 2120 }, "diagonal": 5.54, "label": "Oppo Find N2" }]
+    "devices": []
   },
   {
     "brand": "Xiaomi",
     "devices": [
       { "resolution": { "horizontal": 1080, "vertical": 2040 }, "diagonal": 6.4, "label": "Mi Mix" },
-      { "resolution": { "horizontal": 1200, "vertical": 2670 }, "diagonal": 6.36, "label": "Xiaomi 14" }
+      { "resolution": { "horizontal": 1200, "vertical": 2670 }, "diagonal": 6.36, "label": "Xiaomi 14" },
+      { "resolution": { "horizontal": 1220, "vertical": 2656 }, "diagonal": 6.3, "label": "Xiaomi 17" },
+      { "resolution": { "horizontal": 3200, "vertical": 2136 }, "diagonal": 11.2, "label": "Xiaomi Pad 7" }
     ]
   },
   {
     "brand": "HTC",
-    "devices": [{ "resolution": { "horizontal": 1080, "vertical": 1920 }, "diagonal": 4.7, "label": "HTC One" }]
+    "devices": [
+      { "resolution": { "horizontal": 1080, "vertical": 1920 }, "diagonal": 4.7, "label": "HTC One" },
+      { "resolution": { "horizontal": 480, "vertical": 320 }, "diagonal": 2.6, "label": "HTC ChaCha" }
+    ]
   },
   {
     "brand": "Google",
@@ -40,11 +53,104 @@
       { "resolution": { "horizontal": 1080, "vertical": 2280 }, "diagonal": 5.7, "label": "Pixel 4" },
       { "resolution": { "horizontal": 1440, "vertical": 3040 }, "diagonal": 6.3, "label": "Pixel 4 XL" },
       { "resolution": { "horizontal": 1280, "vertical": 2856 }, "diagonal": 6.3, "label": "Pixel 10 Pro" },
-      { "resolution": { "horizontal": 1344, "vertical": 2992 }, "diagonal": 6.8, "label": "Pixel 10 Pro XL" }
+      { "resolution": { "horizontal": 1344, "vertical": 2992 }, "diagonal": 6.8, "label": "Pixel 10 Pro XL" },
+      { "resolution": { "horizontal": 1080, "vertical": 2424 }, "diagonal": 6.3, "label": "Pixel 10" },
+      { "resolution": { "horizontal": 2560, "vertical": 1700 }, "diagonal": 12.85, "label": "Chromebook Pixel (2013)" },
+      { "resolution": { "horizontal": 2400, "vertical": 1600 }, "diagonal": 12.3, "label": "Pixelbook" },
+      { "resolution": { "horizontal": 3000, "vertical": 2000 }, "diagonal": 12.3, "label": "Pixel Slate" },
+      { "resolution": { "horizontal": 2560, "vertical": 1600 }, "diagonal": 10.95, "label": "Pixel Tablet" }
     ]
   },
   {
     "brand": "Light",
     "devices": [{ "resolution": { "horizontal": 1080, "vertical": 1240 }, "diagonal": 3.92, "label": "Light Phone 3" }]
+  },
+  {
+    "brand": "BlackBerry",
+    "devices": [
+      { "resolution": { "horizontal": 640, "vertical": 480 }, "diagonal": 2.8, "label": "BlackBerry Bold 9900" },
+      { "resolution": { "horizontal": 720, "vertical": 720 }, "diagonal": 3.1, "label": "BlackBerry Q10" },
+      { "resolution": { "horizontal": 720, "vertical": 720 }, "diagonal": 3.5, "label": "BlackBerry Classic" },
+      { "resolution": { "horizontal": 768, "vertical": 1280 }, "diagonal": 4.2, "label": "BlackBerry Z10" },
+      { "resolution": { "horizontal": 1440, "vertical": 1440 }, "diagonal": 4.5, "label": "BlackBerry Passport" },
+      { "resolution": { "horizontal": 1080, "vertical": 1620 }, "diagonal": 4.5, "label": "BlackBerry KEYone" }
+    ]
+  },
+  {
+    "brand": "Unihertz",
+    "devices": [
+      { "resolution": { "horizontal": 240, "vertical": 432 }, "diagonal": 2.45, "label": "Unihertz Atom" },
+      { "resolution": { "horizontal": 480, "vertical": 854 }, "diagonal": 3.0, "label": "Jelly Star" },
+      { "resolution": { "horizontal": 716, "vertical": 720 }, "diagonal": 3.1, "label": "Titan Pocket" },
+      { "resolution": { "horizontal": 1080, "vertical": 1200 }, "diagonal": 4.03, "label": "Titan 2 Elite" },
+      { "resolution": { "horizontal": 720, "vertical": 1520 }, "diagonal": 5.05, "label": "Jelly Max" }
+    ]
+  },
+  {
+    "brand": "Palm",
+    "devices": [
+      { "resolution": { "horizontal": 720, "vertical": 1280 }, "diagonal": 3.3, "label": "Palm Phone (2018)" },
+      { "resolution": { "horizontal": 160, "vertical": 160 }, "diagonal": 3.2, "label": "Palm V" },
+      { "resolution": { "horizontal": 320, "vertical": 480 }, "diagonal": 3.7, "label": "Tungsten T3" }
+    ]
+  },
+  {
+    "brand": "Essential",
+    "devices": [{ "resolution": { "horizontal": 1312, "vertical": 2560 }, "diagonal": 5.71, "label": "Essential PH-1" }]
+  },
+  {
+    "brand": "Sharp",
+    "devices": [
+      { "resolution": { "horizontal": 720, "vertical": 1280 }, "diagonal": 5.0, "label": "Aquos Crystal" },
+      { "resolution": { "horizontal": 1080, "vertical": 2040 }, "diagonal": 5.5, "label": "Aquos S2" },
+      { "resolution": { "horizontal": 640, "vertical": 480 }, "diagonal": 3.7, "label": "Zaurus SL-C3000" }
+    ]
+  },
+  {
+    "brand": "Meizu",
+    "devices": [
+      { "resolution": { "horizontal": 1080, "vertical": 1800 }, "diagonal": 5.1, "label": "Meizu MX3" },
+      { "resolution": { "horizontal": 1152, "vertical": 1920 }, "diagonal": 5.36, "label": "Meizu MX4" },
+      { "resolution": { "horizontal": 1536, "vertical": 2560 }, "diagonal": 5.5, "label": "Meizu MX4 Pro" }
+    ]
+  },
+  {
+    "brand": "Poco",
+    "devices": [{ "resolution": { "horizontal": 1200, "vertical": 2608 }, "diagonal": 6.85, "label": "Poco F8 Ultra" }]
+  },
+  {
+    "brand": "Vivo",
+    "devices": [
+      { "resolution": { "horizontal": 1216, "vertical": 2640 }, "diagonal": 6.31, "label": "Vivo X300" },
+      { "resolution": { "horizontal": 1440, "vertical": 3168 }, "diagonal": 6.82, "label": "Vivo X300 Ultra" }
+    ]
+  },
+  {
+    "brand": "Realme",
+    "devices": [
+      { "resolution": { "horizontal": 1440, "vertical": 3136 }, "diagonal": 6.79, "label": "Realme GT 8 Pro" }
+    ]
+  },
+  {
+    "brand": "Honor",
+    "devices": [{ "resolution": { "horizontal": 1256, "vertical": 2808 }, "diagonal": 6.71, "label": "Magic8 Pro" }]
+  },
+  {
+    "brand": "Motorola",
+    "devices": [
+      { "resolution": { "horizontal": 1080, "vertical": 2388 }, "diagonal": 6.8, "label": "Moto G Power (2025)" }
+    ]
+  },
+  {
+    "brand": "Nothing",
+    "devices": [
+      { "resolution": { "horizontal": 1260, "vertical": 2800 }, "diagonal": 6.7, "label": "Nothing Phone (3)" },
+      { "resolution": { "horizontal": 1080, "vertical": 2392 }, "diagonal": 6.77, "label": "Nothing Phone (3a)" },
+      { "resolution": { "horizontal": 1080, "vertical": 2400 }, "diagonal": 6.7, "label": "CMF Phone 1" }
+    ]
+  },
+  {
+    "brand": "Fairphone",
+    "devices": [{ "resolution": { "horizontal": 1116, "vertical": 2484 }, "diagonal": 6.31, "label": "Fairphone 6" }]
   }
 ]

@@ -2,8 +2,13 @@
   {
     "brand": "Huawei",
     "devices": [
-      { "resolution": { "horizontal": 3184, "vertical": 2232 }, "diagonal": 10.2, "label": "Mate XT Ultimate" },
-      { "resolution": { "horizontal": 1320, "vertical": 2120 }, "diagonal": 6.3, "label": "Pura X" }
+      { "resolution": { "horizontal": 1276, "vertical": 2848 }, "diagonal": 6.8, "label": "Pura 80 Ultra" },
+      { "resolution": { "horizontal": 1320, "vertical": 2832 }, "diagonal": 6.9, "label": "Mate 80 Pro Max" },
+      { "resolution": { "horizontal": 1308, "vertical": 2880 }, "diagonal": 6.9, "label": "Pura 90 Pro Max" },
+      { "resolution": { "horizontal": 3120, "vertical": 2080 }, "diagonal": 14.2, "label": "MateBook X Pro" },
+      { "resolution": { "horizontal": 2880, "vertical": 1920 }, "diagonal": 13.2, "label": "MatePad Pro 13.2" },
+      { "resolution": { "horizontal": 2560, "vertical": 1600 }, "diagonal": 8.8, "label": "MatePad Mini" },
+      { "resolution": { "horizontal": 408, "vertical": 480 }, "diagonal": 1.82, "label": "Watch Fit 4 Pro" }
     ]
   }
 ]

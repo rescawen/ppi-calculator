@@ -8,7 +8,13 @@
       { "resolution": { "horizontal": 3840, "vertical": 2160 }, "diagonal": 21.5, "label": "PQ22UC" },
       { "resolution": { "horizontal": 3840, "vertical": 2160 }, "diagonal": 28, "label": "TUF Gaming VG28UQL1A" },
       { "resolution": { "horizontal": 3440, "vertical": 1440 }, "diagonal": 34, "label": "ROG Swift PG349Q" },
-      { "resolution": { "horizontal": 6016, "vertical": 3384 }, "diagonal": 31.5, "label": "PA32QCV" }
+      { "resolution": { "horizontal": 6016, "vertical": 3384 }, "diagonal": 31.5, "label": "PA32QCV" },
+      { "resolution": { "horizontal": 1080, "vertical": 2400 }, "diagonal": 6.78, "label": "Zenfone 12 Ultra" },
+      { "resolution": { "horizontal": 2560, "vertical": 1600 }, "diagonal": 13.4, "label": "ROG Flow Z13 (2025)" },
+      { "resolution": { "horizontal": 3840, "vertical": 2160 }, "diagonal": 26.5, "label": "ROG Swift PG27UCDM" },
+      { "resolution": { "horizontal": 2560, "vertical": 1600 }, "diagonal": 16, "label": "ZenScreen MB16QHG" },
+      { "resolution": { "horizontal": 3840, "vertical": 2160 }, "diagonal": 15.6, "label": "ProArt PA169CDV" },
+      { "resolution": { "horizontal": 1920, "vertical": 1080 }, "diagonal": 7, "label": "ROG Xbox Ally X" }
     ]
   }
 ]

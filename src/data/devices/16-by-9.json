@@ -9,7 +9,6 @@
       { "resolution": { "horizontal": 1280, "vertical": 720 }, "diagonal": 23.8, "label": "HD, 720p" },
       { "resolution": { "horizontal": 1366, "vertical": 768 }, "diagonal": 23.8, "label": "WXGA, 768p" },
       { "resolution": { "horizontal": 1600, "vertical": 900 }, "diagonal": 23.8, "label": "HD+, 900p" },
-      { "resolution": { "horizontal": 1680, "vertical": 1050 }, "diagonal": 23.8, "label": "WSXGA+, 1050p" },
       { "resolution": { "horizontal": 1920, "vertical": 1080 }, "diagonal": 23.8, "label": "FullHD, 1080p" },
       { "resolution": { "horizontal": 2048, "vertical": 1152 }, "diagonal": 23.8, "label": "QWXGA, 1152p" },
       { "resolution": { "horizontal": 2560, "vertical": 1440 }, "diagonal": 27, "label": "WQHD, 1440p" },

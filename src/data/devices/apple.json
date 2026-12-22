@@ -65,7 +65,18 @@
       { "resolution": { "horizontal": 4096, "vertical": 2304 }, "diagonal": 21.5, "label": "iMac 21 (2015)" },
       { "resolution": { "horizontal": 4480, "vertical": 2520 }, "diagonal": 23.5, "label": "iMac 24 (2021)" },
       { "resolution": { "horizontal": 5120, "vertical": 2880 }, "diagonal": 27, "label": "Apple Studio Display" },
-      { "resolution": { "horizontal": 6016, "vertical": 3384 }, "diagonal": 32, "label": "Pro Display XDR" }
+      { "resolution": { "horizontal": 6016, "vertical": 3384 }, "diagonal": 32, "label": "Pro Display XDR" },
+      { "resolution": { "horizontal": 2408, "vertical": 1506 }, "diagonal": 13, "label": "MacBook Neo" },
+      { "resolution": { "horizontal": 1024, "vertical": 768 }, "diagonal": 15, "label": "iMac G4 15" },
+      { "resolution": { "horizontal": 1280, "vertical": 1024 }, "diagonal": 17, "label": "Studio Display 17 (2001)" },
+      { "resolution": { "horizontal": 1600, "vertical": 1024 }, "diagonal": 22, "label": "Cinema Display 22" },
+      { "resolution": { "horizontal": 1920, "vertical": 1200 }, "diagonal": 23, "label": "Cinema HD Display 23" },
+      { "resolution": { "horizontal": 2560, "vertical": 1600 }, "diagonal": 30, "label": "Cinema HD Display 30" },
+      { "resolution": { "horizontal": 422, "vertical": 514 }, "diagonal": 1.98, "label": "Apple Watch Ultra 3" },
+      { "resolution": { "horizontal": 640, "vertical": 400 }, "diagonal": 9.8, "label": "Macintosh Portable" },
+      { "resolution": { "horizontal": 1152, "vertical": 768 }, "diagonal": 15.2, "label": "PowerBook G4 Titanium" },
+      { "resolution": { "horizontal": 1280, "vertical": 854 }, "diagonal": 15.2, "label": "PowerBook G4 15" },
+      { "resolution": { "horizontal": 1024, "vertical": 768 }, "diagonal": 12.1, "label": "PowerBook G4 12" }
     ]
   }
 ]

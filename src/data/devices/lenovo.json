@@ -6,7 +6,12 @@
       { "resolution": { "horizontal": 3840, "vertical": 2400 }, "diagonal": 14, "label": "Yoga 9i" },
       { "resolution": { "horizontal": 3200, "vertical": 2000 }, "diagonal": 16, "label": "Yoga Pro 9i" },
       { "resolution": { "horizontal": 3840, "vertical": 2400 }, "diagonal": 16, "label": "ThinkPad P16 Gen 2" },
-      { "resolution": { "horizontal": 3840, "vertical": 1200 }, "diagonal": 43.4, "label": "ThinkVision P44w-10" }
+      { "resolution": { "horizontal": 3840, "vertical": 1200 }, "diagonal": 43.4, "label": "ThinkVision P44w-10" },
+      { "resolution": { "horizontal": 2944, "vertical": 1840 }, "diagonal": 14.5, "label": "Yoga Slim 7x" },
+      { "resolution": { "horizontal": 3000, "vertical": 1876 }, "diagonal": 14.5, "label": "Tab Extreme" },
+      { "resolution": { "horizontal": 1920, "vertical": 1080 }, "diagonal": 14, "label": "ThinkVision M14" },
+      { "resolution": { "horizontal": 2560, "vertical": 1600 }, "diagonal": 8.8, "label": "Legion Go" },
+      { "resolution": { "horizontal": 1920, "vertical": 1200 }, "diagonal": 8.8, "label": "Legion Go 2" }
     ]
   }
 ]

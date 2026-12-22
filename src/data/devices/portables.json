@@ -1,0 +1,75 @@
+[
+  {
+    "brand": "Framework",
+    "devices": [
+      { "resolution": { "horizontal": 1920, "vertical": 1200 }, "diagonal": 12.2, "label": "Framework Laptop 12" },
+      { "resolution": { "horizontal": 2256, "vertical": 1504 }, "diagonal": 13.5, "label": "Framework Laptop 13" },
+      { "resolution": { "horizontal": 2880, "vertical": 1920 }, "diagonal": 13.5, "label": "Framework Laptop 13 2.8K" },
+      { "resolution": { "horizontal": 2560, "vertical": 1600 }, "diagonal": 16, "label": "Framework Laptop 16" }
+    ]
+  },
+  {
+    "brand": "HP",
+    "devices": [
+      { "resolution": { "horizontal": 3000, "vertical": 2000 }, "diagonal": 13.5, "label": "Spectre x360 13.5" },
+      { "resolution": { "horizontal": 3840, "vertical": 2160 }, "diagonal": 64.5, "label": "Omen X Emperium 65" },
+      { "resolution": { "horizontal": 640, "vertical": 200 }, "diagonal": 4.8, "label": "200LX" }
+    ]
+  },
+  {
+    "brand": "Amazon",
+    "devices": [
+      { "resolution": { "horizontal": 1024, "vertical": 600 }, "diagonal": 7, "label": "Fire 7" },
+      { "resolution": { "horizontal": 1280, "vertical": 800 }, "diagonal": 8, "label": "Fire HD 8" },
+      { "resolution": { "horizontal": 1920, "vertical": 1200 }, "diagonal": 10.1, "label": "Fire HD 10" },
+      { "resolution": { "horizontal": 2000, "vertical": 1200 }, "diagonal": 11, "label": "Fire Max 11" },
+      { "resolution": { "horizontal": 600, "vertical": 800 }, "diagonal": 6, "label": "Kindle (2007)" },
+      { "resolution": { "horizontal": 824, "vertical": 1200 }, "diagonal": 9.7, "label": "Kindle DX" },
+      { "resolution": { "horizontal": 768, "vertical": 1024 }, "diagonal": 6, "label": "Kindle Paperwhite (2012)" },
+      { "resolution": { "horizontal": 1072, "vertical": 1448 }, "diagonal": 6, "label": "Kindle (2022)" },
+      { "resolution": { "horizontal": 1236, "vertical": 1648 }, "diagonal": 6.8, "label": "Kindle Paperwhite (2021)" },
+      { "resolution": { "horizontal": 1272, "vertical": 1696 }, "diagonal": 7, "label": "Kindle Paperwhite (2024)" },
+      { "resolution": { "horizontal": 1264, "vertical": 1680 }, "diagonal": 7, "label": "Kindle Oasis" },
+      { "resolution": { "horizontal": 1860, "vertical": 2480 }, "diagonal": 10.2, "label": "Kindle Scribe" },
+      { "resolution": { "horizontal": 1980, "vertical": 2640 }, "diagonal": 11, "label": "Kindle Scribe (2025)" }
+    ]
+  },
+  {
+    "brand": "Kobo",
+    "devices": [
+      { "resolution": { "horizontal": 600, "vertical": 800 }, "diagonal": 5, "label": "Kobo Mini" },
+      { "resolution": { "horizontal": 1080, "vertical": 1440 }, "diagonal": 6.8, "label": "Kobo Aura HD" },
+      { "resolution": { "horizontal": 1440, "vertical": 1920 }, "diagonal": 8, "label": "Kobo Forma" }
+    ]
+  },
+  {
+    "brand": "reMarkable",
+    "devices": [
+      { "resolution": { "horizontal": 954, "vertical": 1696 }, "diagonal": 7.3, "label": "reMarkable Paper Pro Move" },
+      { "resolution": { "horizontal": 1620, "vertical": 2160 }, "diagonal": 11.8, "label": "reMarkable Paper Pro" },
+      { "resolution": { "horizontal": 1404, "vertical": 1872 }, "diagonal": 10.3, "label": "reMarkable Paper Pure" }
+    ]
+  },
+  {
+    "brand": "Onyx Boox",
+    "devices": [
+      { "resolution": { "horizontal": 824, "vertical": 1648 }, "diagonal": 6.13, "label": "Boox Palma" },
+      { "resolution": { "horizontal": 1536, "vertical": 2048 }, "diagonal": 8.5, "label": "Boox Note Mini C" },
+      { "resolution": { "horizontal": 1860, "vertical": 2480 }, "diagonal": 10.3, "label": "Boox Go 10.3" },
+      { "resolution": { "horizontal": 1650, "vertical": 2200 }, "diagonal": 13.3, "label": "Boox Tab X" },
+      { "resolution": { "horizontal": 2400, "vertical": 3200 }, "diagonal": 13.3, "label": "Boox Tab X C" },
+      { "resolution": { "horizontal": 3200, "vertical": 1800 }, "diagonal": 25.3, "label": "Boox Mira Pro Color" }
+    ]
+  },
+  {
+    "brand": "PocketBook",
+    "devices": [
+      { "resolution": { "horizontal": 758, "vertical": 1024 }, "diagonal": 6, "label": "PocketBook Verse" },
+      { "resolution": { "horizontal": 1404, "vertical": 1872 }, "diagonal": 7.8, "label": "InkPad Color 3" }
+    ]
+  },
+  {
+    "brand": "Daylight",
+    "devices": [{ "resolution": { "horizontal": 1200, "vertical": 1600 }, "diagonal": 10.5, "label": "Daylight DC-1" }]
+  }
+]

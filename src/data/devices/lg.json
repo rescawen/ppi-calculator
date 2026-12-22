@@ -6,10 +6,33 @@
       { "resolution": { "horizontal": 3840, "vertical": 2160 }, "diagonal": 23.7, "label": "LG 24MD4KL" },
       { "resolution": { "horizontal": 4096, "vertical": 2304 }, "diagonal": 21.5, "label": "LG 22MD4KA" },
       { "resolution": { "horizontal": 5120, "vertical": 2880 }, "diagonal": 27, "label": "LG 27MD5KA" },
-      { "resolution": { "horizontal": 2880, "vertical": 2560 }, "diagonal": 27.6, "label": "LG 28MQ780-B" },
+      { "resolution": { "horizontal": 2560, "vertical": 2880 }, "diagonal": 27.6, "label": "LG 28MQ780-B" },
       { "resolution": { "horizontal": 5120, "vertical": 2160 }, "diagonal": 34, "label": "LG 34WK95U" },
       { "resolution": { "horizontal": 3840, "vertical": 1600 }, "diagonal": 38, "label": "LG 38WN95C" },
-      { "resolution": { "horizontal": 5120, "vertical": 2160 }, "diagonal": 44.5, "label": "LG 45GX950A" }
+      { "resolution": { "horizontal": 5120, "vertical": 2160 }, "diagonal": 44.5, "label": "LG 45GX950A" },
+      { "resolution": { "horizontal": 1440, "vertical": 2560 }, "diagonal": 5.5, "label": "LG G3" },
+      { "resolution": { "horizontal": 720, "vertical": 1280 }, "diagonal": 6.0, "label": "LG G Flex" },
+      { "resolution": { "horizontal": 1440, "vertical": 2880 }, "diagonal": 5.7, "label": "LG G6" },
+      { "resolution": { "horizontal": 1440, "vertical": 3120 }, "diagonal": 6.1, "label": "LG G7 ThinQ" },
+      { "resolution": { "horizontal": 2560, "vertical": 1600 }, "diagonal": 17, "label": "gram Pro 17" },
+      { "resolution": { "horizontal": 2560, "vertical": 1440 }, "diagonal": 26.5, "label": "UltraGear 27GS95QE" },
+      { "resolution": { "horizontal": 3440, "vertical": 1440 }, "diagonal": 39, "label": "UltraGear 39GS95QE" },
+      { "resolution": { "horizontal": 3440, "vertical": 1440 }, "diagonal": 44.5, "label": "UltraGear 45GS95QE" },
+      { "resolution": { "horizontal": 5120, "vertical": 2160 }, "diagonal": 39, "label": "UltraGear 39GX950B" },
+      { "resolution": { "horizontal": 5120, "vertical": 2160 }, "diagonal": 51.6, "label": "UltraGear 52G930B" },
+      { "resolution": { "horizontal": 2560, "vertical": 1080 }, "diagonal": 34, "label": "UltraWide 34WP500" },
+      {
+        "resolution": { "horizontal": 2048, "vertical": 2560 },
+        "diagonal": 21.3,
+        "label": "21HQ613D (5MP mammography)"
+      },
+      { "resolution": { "horizontal": 3840, "vertical": 2160 }, "diagonal": 42, "label": "OLED C5 42" },
+      { "resolution": { "horizontal": 3840, "vertical": 2160 }, "diagonal": 54.6, "label": "OLED C5 55" },
+      { "resolution": { "horizontal": 3840, "vertical": 2160 }, "diagonal": 65, "label": "OLED C5 65" },
+      { "resolution": { "horizontal": 3840, "vertical": 2160 }, "diagonal": 77, "label": "OLED C5 77" },
+      { "resolution": { "horizontal": 3840, "vertical": 2160 }, "diagonal": 83, "label": "OLED C5 83" },
+      { "resolution": { "horizontal": 3840, "vertical": 2160 }, "diagonal": 97.5, "label": "98UB9800 TV" },
+      { "resolution": { "horizontal": 3840, "vertical": 2160 }, "diagonal": 48, "label": "OLED C5 48" }
     ]
   }
 ]
